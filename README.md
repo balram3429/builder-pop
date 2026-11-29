@@ -3,7 +3,6 @@
 Clean, from-scratch NEXUS-style Cafe Ordering application featuring:
 1. **Conversational Voice Cafe Booking**: Powered by **Self-Hosted LiveKit SDK Server** (`ws://127.0.0.1:7880` — zero LiveKit Cloud needed) + **Gemini Live (`gemini-3.8-live`)**, matching the 12 items on **OUR MENU** and issuing a unique **Order ID** (`NEXUS-ORD-001-XXXX`) + **Pickup Sequence Number (`TOKEN #001`, `#002`...)**.
 2. **Accessible / Disabled Guest Flow (`Show → Count → 👍 → Payment → Order`)**: Full-screen camera HUD (`IslMenuCanvas`) where a guest shows & points on the **OUR MENU** card, shows **1–10 fingers** for quantity, confirms with **👍 Thumbs Up**, scans the **Mobile QR / Instant Pay**, and receives their **NEXUS Commercial Order Card + Thermal POS Token Slip**.
-3. **GCP Connected (`builderpop-cafe` / `869952038949`)**: Linked to Billing Account `01135B-AE1856-9AA300`.
 
 ---
 * **Process Flow**:
@@ -24,7 +23,7 @@ Clean, from-scratch NEXUS-style Cafe Ordering application featuring:
 ### 1. Local Mode (Runs alongside NEXUS with zero port clash)
 * **Launch all 4 subsystems sequentially (`LiveKit :7880` → `FastAPI :8000` → `Barista Worker` → `Next.js :3000`)**:
   ```bash
-  cd /Users/aaravaadi/Downloads/builder-pop
+  cd builder-pop
   ./start-cafe.sh local
   ```
 * **Check subsystem status**:
@@ -36,10 +35,10 @@ Clean, from-scratch NEXUS-style Cafe Ordering application featuring:
   ./start-cafe.sh stop
   ```
 
-### 2. Google Cloud Mode (`builderpop-cafe` / `869952038949`)
+### 2. Google Cloud Mode 
 * **Deploy & launch sequentially (`Firewall & APIs` → `GCE Self-Hosted LiveKit VM` → `Cloud Run API` → `Cloud Run Web`)**:
   ```bash
-  cd /Users/aaravaadi/Downloads/builder-pop
+  cd builder-pop
   ./start-cafe.sh gcp
   ```
 * **Pause/stop GCE VM to save credits**:
