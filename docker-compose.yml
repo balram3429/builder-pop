@@ -1,0 +1,15 @@
+services:
+  livekit:
+    image: livekit/livekit-server:v1.8
+    container_name: nexus-cafe-livekit
+    command: >-
+      --config /etc/livekit.yaml
+      --node-ip 0.0.0.0
+      --keys "${LIVEKIT_API_KEY:?Set LIVEKIT_API_KEY in .env}:${LIVEKIT_API_SECRET:?Set LIVEKIT_API_SECRET in .env}"
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - ./infra/livekit.yaml:/etc/livekit.yaml:ro
+    restart: unless-stopped
